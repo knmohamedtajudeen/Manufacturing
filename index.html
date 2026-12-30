@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manufacturing Showcase</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+
+    main {
+      width: 100%;
+      max-width: 900px;
+      background: var(--card);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.75rem;
+    }
+
+    p {
+      margin: 0 0 20px;
+      color: var(--muted);
+    }
+
+    .media-box {
+      display: grid;
+      gap: 20px;
+    }
+
+    img,
+    video {
+      width: 100%;
+      max-height: 520px;
+      object-fit: cover;
+      border-radius: 12px;
+      background: #020617;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .notice {
+      margin-top: 16px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    a {
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Manufacturing</h1>
+    <p>Hosted from <a href="https://github.com/knmohamedtajudeen/Manufacturing">knmohamedtajudeen/Manufacturing</a></p>
+
+    <div class="media-box">
+      <!-- Image: update extension (.jpg, .png, .webp) or path if needed -->
+      <img id="media-image" src="./image1.jpg" alt="Manufacturing preview image" />
+
+      <!-- Video: shown automatically if image1 fails to load, or keep both visible by removing class="hidden" -->
+      <video id="media-video" class="hidden" controls autoplay muted loop playsinline>
+        <source src="./video1.mp4" type="video/mp4" />
+        Your browser does not support the video tag.
+      </video>
+    </div>
+
+    <p id="fallback-note" class="notice hidden">
+      Could not load <code>image1.jpg</code> or <code>video1.mp4</code>. Check your filenames and extensions in the repository.
+    </p>
+  </main>
+
+  <script>
+    const img = document.getElementById("media-image");
+    const video = document.getElementById("media-video");
+    const note = document.getElementById("fallback-note");
+
+    // Try common image extensions before falling back to video1.mp4
+    const imageCandidates = ["./image1.jpg", "./image1.jpeg", "./image1.png", "./image1.webp"];
+    let imgIndex = 0;
+
+    img.addEventListener("error", () => {
+      imgIndex += 1;
+      if (imgIndex < imageCandidates.length) {
+        img.src = imageCandidates[imgIndex];
+        return;
+      }
+
+      img.classList.add("hidden");
+      video.classList.remove("hidden");
+      video.load();
+    });
+
+    video.addEventListener("error", () => {
+      note.classList.remove("hidden");
+    });
+  </script>
+</body>
+</html>
